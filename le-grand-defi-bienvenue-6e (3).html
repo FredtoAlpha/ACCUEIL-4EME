@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bienvenue en 6e — Histoire · Géographie · EMC</title>
+<style>
+:root{
+  --bg:#141a28; --bg2:#1b2233; --card:#f6e7c8; --ink:#1f2533; --muted:#5d6373;
+  --line:#b8602a; --gold:#c79a3a; --cream:#f4e4bf; --dim:#8a93a7;
+  --green:#2f8f5b; --greend:#1c5e3a;
+  --h:#c8862b; --g:#2f8fa6; --e:#cf5a45;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:radial-gradient(1200px 700px at 50% -150px,#243150 0%,var(--bg) 60%);
+  color:var(--cream); min-height:100vh;
+  font-family:ui-sans-serif,system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased; line-height:1.5; overflow-x:hidden;
+}
+#app{max-width:920px;margin:0 auto;padding:22px 18px 60px;min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+.serif{font-family:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,"Times New Roman",serif}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pop{0%{opacity:0;transform:scale(.8)}60%{transform:scale(1.05)}100%{opacity:1;transform:scale(1)}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes fall{0%{transform:translateY(-40px) rotate(0);opacity:1}100%{transform:translateY(120vh) rotate(540deg);opacity:0}}
+.anim{animation:fadeUp .45s ease both}
+.anim2{animation:fadeUp .6s ease .12s both}
+.anim3{animation:fadeUp .6s ease .24s both}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}
+.home-btn{background:var(--bg2);color:var(--cream);border:1px solid #38456a;border-radius:10px;width:40px;height:40px;font-size:20px;cursor:pointer}
+.home-btn:hover{border-color:var(--gold)}
+.steps{font-weight:800;color:var(--cream);font-size:15px;opacity:.9}
+.brand{color:var(--gold);font-weight:800;letter-spacing:.04em;font-size:14px}
+.hero{text-align:center;padding:10px}
+.hero .kicker{color:var(--gold);font-weight:800;letter-spacing:.2em;text-transform:uppercase;font-size:13px}
+.hero h1{font-size:44px;line-height:1.05;margin:14px 0 10px}
+.hero h1 .hi{background:linear-gradient(90deg,var(--h),var(--g) 50%,var(--e));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--cream);max-width:620px;margin:0 auto 6px;font-size:18px}
+.hero .profs{color:var(--gold);font-weight:800;font-size:17px;margin:18px 0 0}
+.hero .sub{color:var(--dim);font-size:14px;margin-top:6px}
+.icons3{display:flex;gap:24px;justify-content:center;margin:24px 0 8px;font-size:46px}
+.icons3 span{animation:floaty 3s ease-in-out infinite}
+.icons3 span:nth-child(2){animation-delay:.4s}
+.icons3 span:nth-child(3){animation-delay:.8s}
+.big-btn{margin-top:24px;background:linear-gradient(90deg,var(--line),var(--gold));color:#241a08;border:none;border-radius:14px;padding:17px 34px;font-size:20px;font-weight:800;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.big-btn:hover{transform:translateY(-2px)}
+.chapter{border-radius:22px;padding:46px 30px;text-align:center;color:#fff;box-shadow:0 16px 40px rgba(0,0,0,.4);position:relative;overflow:hidden}
+.chapter.h{background:linear-gradient(135deg,#a86a1e,#d9a23e)}
+.chapter.g{background:linear-gradient(135deg,#216b7e,#3aa6c0)}
+.chapter.e{background:linear-gradient(135deg,#a8412f,#e0715a)}
+.chapter .cicon{font-size:72px;animation:pop .6s ease both}
+.chapter .cnum{font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:13px;opacity:.92;margin-top:6px}
+.chapter h2{font-size:38px;margin:6px 0 8px}
+.chapter .tag{font-size:19px;opacity:.95;max-width:540px;margin:0 auto}
+.chapter .who{margin-top:14px;font-size:14px;opacity:.9;font-weight:700}
+.chapter .cbtn{margin-top:22px;background:rgba(255,255,255,.95);color:#222;border:none;border-radius:12px;padding:14px 26px;font-size:17px;font-weight:800;cursor:pointer}
+.chapter .cbtn:hover{transform:translateY(-2px)}
+.q-eyebrow{display:flex;align-items:center;gap:10px;justify-content:center;margin-bottom:12px}
+.q-chip{font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:13px;border-radius:999px;padding:6px 15px;color:#fff}
+.q-chip.h{background:var(--h)} .q-chip.g{background:var(--g)} .q-chip.e{background:var(--e)}
+.card{background:var(--card);color:var(--ink);border:3px solid var(--line);border-radius:20px;padding:26px 24px;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.doc-illu{text-align:center;margin-bottom:16px}
+.doc-illu svg{width:196px;height:auto;border:2px solid #d9c089;border-radius:14px;background:#eef3e6}
+.doc-cap{font-size:13px;font-style:italic;color:var(--muted);margin-top:7px}
+.doc-photo{max-width:300px;width:100%;height:auto;border:2px solid #d9c089;border-radius:14px;display:block;margin:0 auto}
+.doc-video{max-width:500px;width:100%;height:auto;border:2px solid #d9c089;border-radius:14px;display:block;margin:0 auto;background:#000}
+.doc-missing{border:2px dashed #c2a86a;border-radius:14px;padding:20px 18px;color:#6b6450;font-size:14px;background:#fbf3df;max-width:340px;margin:0 auto;line-height:1.4}
+.q-text{font-family:Georgia,serif;font-size:28px;font-weight:800;line-height:1.25;text-align:center;margin-bottom:22px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.opt{display:flex;align-items:center;gap:14px;background:#fff;border:2px solid #d9c089;border-radius:14px;padding:16px 18px;font-size:18px;color:var(--ink)}
+.letter{flex:0 0 auto;width:42px;height:42px;border-radius:50%;background:var(--ink);color:var(--cream);display:grid;place-items:center;font-weight:800;font-size:20px}
+.opt.ok{background:#dff3e6;border-color:var(--green);font-weight:700}
+.opt.ok .letter{background:var(--green)}
+.opt.dim{opacity:.5}
+.check{margin-left:auto;color:var(--greend);font-weight:800;font-size:26px}
+.fact{margin-top:18px;background:#fff7e6;border-left:5px solid var(--gold);border-radius:8px;padding:14px 16px;font-size:17px;color:#4a4636}
+.fact b{color:var(--line)}
+.nav{display:flex;gap:12px;margin-top:20px;justify-content:flex-end;flex-wrap:wrap}
+.btn{background:var(--ink);color:var(--cream);border:none;border-radius:13px;padding:14px 26px;font-size:18px;font-weight:800;cursor:pointer}
+.btn:hover{background:#2c3550}
+.btn.ghost{background:#fff;border:2px solid #d9c089;color:var(--ink)}
+.btn.ghost:hover{background:#fffdf6;border-color:var(--line)}
+.hint{text-align:center;color:#56607a;font-size:13px;margin-top:12px}
+.final{text-align:center;position:relative}
+.final .trophy{font-size:68px;animation:pop .6s ease both}
+.final h2{font-size:38px;margin:10px 0 6px}
+.final h2 .hi{background:linear-gradient(90deg,var(--h),var(--g) 50%,var(--e));-webkit-background-clip:text;background-clip:text;color:transparent}
+.final p{font-size:19px;max-width:620px;margin:8px auto;color:var(--ink)}
+.final .card{padding:34px 26px}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+.confetti i{position:absolute;top:-20px;width:11px;height:11px;border-radius:2px;animation:fall linear forwards}
+.appver{position:fixed;right:12px;bottom:12px;z-index:99;background:#1b2030;color:#f4e4bf;border:2px solid var(--gold);border-radius:999px;padding:6px 13px;font:700 12px/1 ui-monospace,monospace}
+@media(max-width:560px){.opts{grid-template-columns:1fr}.hero h1{font-size:33px}.chapter h2{font-size:28px}.q-text{font-size:22px}.final h2{font-size:28px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="appver" id="appver">6e · final3</div>
+<script>
+"use strict";
+var app=document.getElementById("app");
+var IMG_DIR="images/"; // dossier des photos dans le dépôt GitHub
+var VID_DIR=""; // vidéos à la RACINE du dépôt (à côté de index.html) — aucun dossier à créer
+var actx=null;
+function beep(f,d,type,when,gain){ if(!actx)return; var o=actx.createOscillator(),g=actx.createGain();
+  o.type=type||"sine";o.frequency.value=f;o.connect(g);g.connect(actx.destination);
+  var t=actx.currentTime+(when||0);g.gain.setValueAtTime(0.0001,t);
+  g.gain.exponentialRampToValueAtTime(gain||0.2,t+0.012);g.gain.exponentialRampToValueAtTime(0.0001,t+d);
+  o.start(t);o.stop(t+d+0.03); }
+function sound(k){ try{ if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)(); if(actx.state==="suspended")actx.resume();
+  if(k==="good"){beep(660,0.12,"triangle",0);beep(990,0.16,"triangle",0.10);}
+  else if(k==="step"){beep(520,0.09,"sine",0,0.12);}
+  else if(k==="win"){[523,659,784,1047,1319].forEach(function(f,i){beep(f,0.22,"triangle",i*0.11);});}
+}catch(e){} }
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+
+/* contenu : VERSION FINALE — 10 questions (6 Histoire, 2 Géo, 2 EMC). Une vidéo par thème. */
+var DOMAINS=[
+ {key:"h",icon:"⏳",name:"L'Histoire",tag:"Des premiers humains à l'Égypte, la Grèce, Rome et les Gallo-Romains — et on démonte les idées reçues.",who:"Avec Mme Manric & M. Guy",
+  questions:[
+   {video:"Prehistoire.mp4", caption:"Vidéo : la Préhistoire",
+    q:"Comment vivaient les premiers humains ?",
+    c:["Ils étaient surtout agriculteurs et vivaient dans des villages.","Ils vivaient principalement de chasse, de pêche et de cueillette.","Ils construisaient déjà des villes avec des temples et des palais.","Ils vivaient en même temps que les dinosaures."],a:1,
+    fact:"Les premiers humains sont souvent appelés chasseurs-cueilleurs. Ils se déplacent pour trouver de la nourriture : animaux, poissons, fruits, plantes, graines. Ils ne vivent pas avec les dinosaures : ceux-ci ont disparu des millions d'années avant eux."},
+   {video:"Egypte.mp4", caption:"Vidéo : l'Égypte ancienne",
+    q:"À quoi servaient les grandes pyramides d'Égypte ?",
+    c:["À servir de palais où vivait le pharaon de son vivant.","À servir de tombeaux monumentaux pour des pharaons.","À protéger les Égyptiens contre les invasions.","À stocker toute la nourriture du royaume."],a:1,
+    fact:"Les pyramides sont liées au pouvoir des pharaons et aux croyances des Égyptiens sur la mort et l'au-delà. Ce sont des monuments funéraires immenses, construits par des ouvriers organisés par l'État égyptien."},
+   {video:"Ulysse.mp4", caption:"Vidéo : l'Odyssée d'Ulysse",
+    q:"Dans l'Odyssée, pourquoi Ulysse est-il célèbre ?",
+    c:["Parce qu'il a construit les pyramides d'Égypte.","Parce qu'il a voyagé longtemps avant de retrouver son île, Ithaque.","Parce qu'il a été le premier empereur romain.","Parce qu'il a découvert l'Amérique."],a:1,
+    fact:"L'Odyssée raconte le long retour d'Ulysse après la guerre de Troie. Il affronte des tempêtes, des monstres, des pièges et des dieux. En 6e, les mythes grecs permettent de comprendre l'imaginaire, les croyances et la culture des Grecs de l'Antiquité."},
+   {video:"Cheval-De-Troie.mp4", caption:"Vidéo : le cheval de Troie",
+    q:"Pourquoi parle-t-on encore aujourd'hui d'un « cheval de Troie » en informatique ?",
+    c:["Par hasard, sans rapport avec l'Antiquité.","Parce qu'un programme peut cacher un danger, comme le cheval de bois dans la légende.","Parce que Troie était une ville de marchands rusés.","Parce que le cheval était l'animal sacré des Grecs."],a:1,
+    fact:"Dans les récits de la guerre de Troie, les Grecs utilisent un cheval de bois pour cacher des soldats. Aujourd'hui, un « cheval de Troie » désigne aussi un danger caché dans un programme informatique. Les mythes antiques sont encore présents dans notre langage."},
+   {video:"Cesar.mp4", caption:"Vidéo : Jules César et Rome",
+    q:"Jules César a-t-il été empereur romain ?",
+    c:["Oui, il a été le premier empereur de Rome.","Non, il a été un général et un homme politique très puissant, mais pas empereur.","Oui, il a été empereur après Auguste.","Non, il était un roi gaulois vaincu par Rome."],a:1,
+    fact:"Jules César n'a jamais porté le titre d'empereur. Il devient extrêmement puissant à la fin de la République romaine. Le premier empereur romain est Auguste, après la mort de César."},
+   {video:"Gaulois.mp4", caption:"Vidéo : les Gallo-Romains",
+    q:"Après la conquête de la Gaule par Rome, que se passe-t-il ?",
+    c:["Les Gaulois disparaissent complètement.","Les Gaulois refusent toute influence romaine pendant plusieurs siècles.","Les populations de Gaule adoptent progressivement des éléments du mode de vie romain.","Les Romains abandonnent immédiatement la Gaule."],a:2,
+    fact:"Après la conquête, la Gaule devient une province de l'Empire romain. Les habitants adoptent peu à peu des villes, des routes, des thermes, des amphithéâtres, le latin et certains modes de vie romains. On parle alors de civilisation gallo-romaine."}
+  ]},
+ {key:"g",icon:"🌍",name:"La Géographie",tag:"HABITER les littoraux, imaginer la ville de demain — au-delà des clichés.",who:"Avec Mme Manric & M. Guy",
+  questions:[
+   {video:"Littoral.mp4", caption:"Vidéo : le littoral touristique",
+    q:"Sur un littoral touristique, qu'est-ce qui est vrai ?",
+    c:["C'est seulement un lieu de vacances, sans activité économique importante.","C'est un espace attractif où vivent, travaillent et se déplacent de nombreux acteurs.","C'est un espace utilisé uniquement par les touristes en été.","C'est un espace naturel qui n'est presque jamais transformé par les humains."],a:1,
+    fact:"Un littoral touristique, ce n'est pas seulement la plage. On y trouve des habitants, des touristes, des commerçants, des hôtels, des restaurants, des ports, des transports, mais aussi des milieux naturels à protéger."},
+   {video:"Futur.mp4", caption:"Vidéo : la ville de demain",
+    q:"Pourquoi le réchauffement climatique oblige-t-il à repenser les villes ?",
+    c:["Parce qu'il faudra construire uniquement des gratte-ciels.","Parce que les villes devront mieux résister à la chaleur, économiser l'énergie et limiter la pollution.","Parce que les villes devront supprimer tous les espaces verts.","Parce que les voitures volantes régleront tous les problèmes."],a:1,
+    fact:"La ville de demain devra s'adapter : plus d'arbres, moins de béton brûlant, davantage de transports en commun, de pistes cyclables, d'énergies propres et de bâtiments mieux conçus. La géographie sert à réfléchir aux solutions."}
+  ]},
+ {key:"e",icon:"🤝",name:"L'EMC",tag:"Les valeurs et les symboles de la République.",who:"Avec Mme Manric & M. Guy",
+  questions:[
+   {video:"Symboles.mp4", caption:"Vidéo : les valeurs de la République",
+    q:"Quelle phrase correspond le mieux aux valeurs de la République ?",
+    c:["Chacun pour soi.","Liberté, Égalité, Fraternité.","Silence, obéissance, récompense.","Force, richesse, victoire."],a:1,
+    fact:"La devise Liberté, Égalité, Fraternité résume les valeurs de la République française. En EMC, on apprend à comprendre ce que ces mots veulent dire dans la vie quotidienne, au collège et dans la société."},
+   {video:"Marianne.mp4", caption:"Vidéo : les symboles de la République",
+    q:"Lequel de ces éléments est un symbole de la République française ?",
+    c:["Marianne.","Jules César.","Le cheval de Troie.","Les pyramides d'Égypte."],a:0,
+    fact:"Marianne représente la République française. Parmi les autres symboles, on trouve aussi le drapeau tricolore, la Marseillaise, la devise et le 14 Juillet."}
+  ]}
+];
+
+// mélange l'ordre des 4 réponses une fois au chargement (stable ensuite) : la bonne n'est pas toujours au même endroit
+DOMAINS.forEach(function(d){ d.questions.forEach(function(q){
+  var correct=q.c[q.a];
+  for(var i=q.c.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=q.c[i]; q.c[i]=q.c[j]; q.c[j]=t; }
+  q.a=q.c.indexOf(correct);
+}); });
+
+var SEQ=[{t:"intro"}];
+DOMAINS.forEach(function(d){ SEQ.push({t:"chapter",d:d}); d.questions.forEach(function(q){ SEQ.push({t:"q",d:d,q:q}); }); });
+SEQ.push({t:"final"});
+var totalQ=0; DOMAINS.forEach(function(d){totalQ+=d.questions.length;});
+var pos=0, revealed=false;
+function qIndex(){ var n=0; for(var i=0;i<=pos;i++){ if(SEQ[i].t==="q")n++; } return n; }
+function bar(label){ return '<div class="top"><button class="home-btn" data-act="home" title="Accueil">‹</button>'
+  +'<span class="steps">'+(label||"")+'</span><span class="brand">Le Grand Défi · 6e</span></div>'; }
+
+function docBlock(q){
+  if(q.video){
+    var capv=q.caption?'<div class="doc-cap">'+esc(q.caption)+'</div>':'';
+    return '<div class="doc-illu"><video class="doc-video" controls playsinline preload="metadata" src="'+VID_DIR+encodeURIComponent(q.video)+'"></video>'+capv+'</div>';
+  }
+  if(q.img){
+    var cap=q.caption?'<div class="doc-cap">'+esc(q.caption)+'</div>':'';
+    var fb=q.fallback?q.fallback:'<div class="doc-missing">📷 Déposez le fichier <b>'+IMG_DIR+esc(q.img)+'</b> dans votre dépôt GitHub : la photo s\'affichera ici.</div>';
+    return '<div class="doc-illu"><img class="doc-photo" src="'+IMG_DIR+encodeURIComponent(q.img)+'" alt="'+esc(q.caption||"document")+'"><div class="doc-fallback" style="display:none">'+fb+'</div>'+cap+'</div>';
+  }
+  if(q.doc) return q.doc;
+  return '';
+}
+function render(){ var s=SEQ[pos];
+  if(s.t==="intro") renderIntro(); else if(s.t==="chapter") renderChapter(s.d);
+  else if(s.t==="q") renderQuestion(s.d,s.q); else renderFinal(); window.scrollTo(0,0); }
+
+function renderIntro(){
+  app.innerHTML='<div class="hero anim">'
+   +'<div class="kicker">Bienvenue au collège</div>'
+   +'<h1 class="serif">L\'<span class="hi">Histoire-Géographie-EMC</span></h1>'
+   +'<div class="icons3 anim2"><span>⏳</span><span>🌍</span><span>🤝</span></div>'
+   +'<p class="anim2">Cette année, vous allez remonter le temps, explorer le monde et apprendre à vivre ensemble.</p>'
+   +'<p class="anim3">Voici un avant-goût de votre programme de 6e… saurez-vous relever le défi&nbsp;?</p>'
+   +'<div class="profs anim3">Vos professeurs : Madame Manric &amp; Monsieur Guy</div>'
+   +'<button class="big-btn anim3" data-act="next">On y va&nbsp;! ›</button>'
+   +'<div class="sub anim3">À projeter en classe · on avance d\'un clic</div></div>';
+  bindCommon();
+}
+function renderChapter(d){
+  app.innerHTML=bar("")
+   +'<div class="chapter '+d.key+' anim"><div class="cicon">'+d.icon+'</div>'
+   +'<div class="cnum">Au programme de la 6e</div>'
+   +'<h2 class="serif">'+esc(d.name)+'</h2>'
+   +'<div class="tag">'+esc(d.tag)+'</div>'
+   +'<div class="who">'+esc(d.who)+'</div>'
+   +'<button class="cbtn" data-act="next">Commencer ›</button></div>'
+   +'<div class="hint">Espace ou flèche → pour avancer</div>';
+  bindCommon();
+}
+function renderQuestion(d,q){
+  var L=["A","B","C","D"];
+  var h=bar("Question "+qIndex()+" / "+totalQ);
+  h+='<div class="q-eyebrow anim"><span class="q-chip '+d.key+'">'+d.icon+' '+esc(d.name)+'</span></div>';
+  h+='<div class="card anim2">'+docBlock(q)+'<div class="q-text">'+esc(q.q)+'</div><div class="opts">';
+  q.c.forEach(function(c,i){ var cls="opt"; if(revealed){ cls+=(i===q.a?" ok":" dim"); }
+    h+='<div class="'+cls+'"><span class="letter">'+L[i]+'</span><span>'+esc(c)+'</span>'+(revealed&&i===q.a?'<span class="check">✓</span>':'')+'</div>'; });
+  h+='</div>';
+  if(revealed) h+='<div class="fact anim"><b>Le sais-tu ?</b> '+esc(q.fact)+'</div>';
+  h+='<div class="nav">';
+  if(pos>0) h+='<button class="btn ghost" data-act="prev">‹ Retour</button>';
+  h+= revealed ? '<button class="btn" data-act="next">Suivant ›</button>' : '<button class="btn" data-act="reveal">Voir la réponse ›</button>';
+  h+='</div><div class="hint">Espace ou flèche → pour avancer</div></div>';
+  app.innerHTML=h; bindCommon();
+}
+function renderFinal(){
+  app.innerHTML=bar("")
+   +'<div class="final anim"><div class="card"><div class="trophy">🎉</div>'
+   +'<h2 class="serif">Voilà votre <span class="hi">année de 6e</span>&nbsp;!</h2>'
+   +'<p>En Histoire-Géographie-EMC, on ne va pas seulement apprendre des dates ou colorier des cartes.</p>'
+   +'<p>On va enquêter sur les premiers humains, l\'Égypte, les mythes grecs, Rome, les Gallo-Romains, les littoraux touristiques, la ville du futur et la République.</p>'
+   +'<p>L\'objectif de l\'année : <b>comprendre le monde, le passé, les espaces où vivent les humains, et les règles qui permettent de vivre ensemble.</b></p>'
+   +'<p>Bienvenue en 6e — avec <b>Madame Manric</b> et <b>Monsieur Guy</b>.</p>'
+   +'<div class="nav" style="justify-content:center"><button class="btn ghost" data-act="home">‹ Accueil</button><button class="btn" data-act="restart">Rejouer ↻</button></div>'
+   +'</div></div>';
+  confetti(); sound("win"); bindCommon();
+}
+function confetti(){
+  var old=document.querySelector(".confetti"); if(old)old.remove();
+  var cols=["#c8862b","#2f8fa6","#cf5a45","#c79a3a","#2f8f5b","#f4e4bf"];
+  var c=document.createElement("div"); c.className="confetti"; var html="";
+  for(var i=0;i<60;i++){ var left=Math.random()*100, dur=2.5+Math.random()*2.5, delay=Math.random()*1.5, col=cols[i%cols.length];
+    html+='<i style="left:'+left+'%;background:'+col+';animation-duration:'+dur+'s;animation-delay:'+delay+'s"></i>'; }
+  c.innerHTML=html; document.body.appendChild(c); setTimeout(function(){ if(c.parentNode)c.remove(); },7000);
+}
+function primary(){ var s=SEQ[pos]; if(s.t==="q" && !revealed){ revealed=true; sound("good"); render(); return; } next(); }
+function next(){ if(pos<SEQ.length-1){ pos++; revealed=false; sound("step"); render(); } }
+function prev(){ if(pos>0){ pos--; revealed=false; render(); } }
+function restart(){ pos=0; revealed=false; var c=document.querySelector(".confetti"); if(c)c.remove(); render(); }
+function home(){ var c=document.querySelector(".confetti"); if(c)c.remove(); pos=0; revealed=false; render(); }
+function bindCommon(){
+  app.querySelectorAll("[data-act]").forEach(function(b){ b.onclick=function(){
+    try{if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}
+    var a=b.dataset.act;
+    if(a==="reveal"){ revealed=true; sound("good"); render(); }
+    else if(a==="next") next(); else if(a==="prev") prev();
+    else if(a==="restart") restart(); else if(a==="home") home();
+  };});
+  app.querySelectorAll(".doc-photo").forEach(function(im){ im.onerror=function(){ this.style.display="none"; var fb=this.parentNode.querySelector(".doc-fallback"); if(fb)fb.style.display="block"; }; });
+  app.querySelectorAll(".doc-video").forEach(function(v){ v.onerror=function(){ var d=this.closest(".doc-illu"); if(d)d.style.display="none"; }; });
+}
+document.addEventListener("keydown",function(e){
+  if(e.code==="Space"||e.code==="ArrowRight"){ e.preventDefault(); primary(); }
+  else if(e.code==="ArrowLeft"){ e.preventDefault(); prev(); } });
+render();
+</script>
+</body>
+</html>
